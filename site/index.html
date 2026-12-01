@@ -40,7 +40,8 @@
 @font-face{font-family:'CaneNero';src:url('assets/fonts/CaneNero.woff') format('woff');font-display:swap}
 @font-face{font-family:'TNR';src:local('Times New Roman'),local('TimesNewRomanPSMT');font-style:normal;font-display:swap}
 @font-face{font-family:'TNR';src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT');font-style:italic;font-display:swap}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{scroll-behavior:smooth}html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html,body{scroll-behavior:auto}}
 html,body{margin:0;padding:0;background:#e6e6e6;overflow-x:hidden}
 *{box-sizing:border-box}
 a{color:#041e3a}
@@ -194,6 +195,35 @@ a:hover{color:#3b5998}
   
   </sc-if>
 
+  <section id="winners" data-screen-label="04 Winners 2026" style="background:#e6e6e6;color:#041e3a;padding:clamp(56px,6vw,110px) 20px clamp(64px,6.5vw,120px);">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(36px,4vw,64px);">
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(12px,1.2vw,18px);">
+        <p style="margin:0;font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(22px,1.8vw,32px);line-height:1.2;">Season 2026</p>
+        <h2 style="margin:0;font-family:'CaneNero',serif;font-weight:400;font-size:clamp(36px,3.4vw,64px);line-height:1;text-transform:uppercase;text-wrap:balance;">Winners of the season</h2>
+      </div>
+      <div style="width:100%;max-width:960px;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,2.2vw,36px);">
+        <sc-for list="{{ winners }}" as="w" hint-placeholder-count="3">
+          <article style="flex:1 1 240px;max-width:380px;display:flex;flex-direction:column;gap:18px;min-width:0;">
+            <div style="position:relative;overflow:hidden;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px solid rgba(4,30,58,.18);background:#dde1e6;color:#3d4f66;">
+              <sc-if value="{{ w.hasPhoto }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ w.photo }}" alt="{{ w.photoAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ w.focus }};display:block;">
+              </sc-if>
+              <sc-if value="{{ w.noPhoto }}" hint-placeholder-val="{{ true }}">
+                <span role="img" aria-label="{{ w.photoLabel }}" style="display:flex;flex-direction:column;align-items:center;gap:14px;"><img src="assets/img/tild6337-6632-4465-a466-363635613335__crown_blue.svg" alt="" style="width:56px;height:auto;display:block;opacity:.35;">              <span style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:17px;">Photo coming soon</span></span>
+              </sc-if>
+              <span style="position:absolute;z-index:1;top:16px;left:16px;display:inline-flex;align-items:center;height:34px;padding:0 16px;border:1px solid #041e3a;border-radius:40px;background:#e6e6e6;font-family:'TNR','Tinos',serif;font-style:italic;font-size:16px;color:#041e3a;">1st place</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;text-align:left;">
+              <span style="font-size:clamp(13px,.85vw,15px);color:#3d4f66;">{{ w.category }}</span>
+              <h3 style="margin:0;font-family:'TNR','Tinos',serif;font-style:italic;font-weight:400;font-size:clamp(28px,2vw,36px);line-height:1.1;color:#041e3a;">{{ w.name }}</h3>
+              <span style="font-size:clamp(14px,.9vw,16px);letter-spacing:.02em;">{{ w.country }}</span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
   <section data-screen-label="03 Charity" ref="{{ chRef }}" onMouseMove="{{ chMove }}" onMouseLeave="{{ chLeave }}" style="container-type:inline-size;position:relative;background:#e6e6e6;overflow:hidden;">
     <div style="{{ chBoard }}">
       <sc-for list="{{ chPhotos }}" as="ph" hint-placeholder-count="10">
@@ -208,13 +238,17 @@ a:hover{color:#3b5998}
 
   <section data-screen-label="04 Founder" style="padding:clamp(48px,5vw,90px) 20px clamp(40px,4vw,70px);">
     <div style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;">
-      <img src="assets/img/kseniya-petrova.webp" alt="Kseniya Petrova" style="width:clamp(240px,13.5vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;">
-      <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(24px,1.5vw,28px);color:#041e3a;margin-top:28px;">Kseniya Petrova</div>
-      <div style="font-size:clamp(13px,.8vw,15px);color:#3d4f66;margin-top:6px;">Founder of Queen of The Baltic</div>
-      <div style="display:flex;gap:6px;margin:clamp(28px,3vw,50px) 0 clamp(36px,4vw,70px);">
-        <sc-for list="{{ founderSocials }}" as="s" hint-placeholder-count="4">
-          <a href="{{ s.href }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" style="width:48px;height:48px;border-radius:50%;background:#041e3a;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s;" style-hover="background:#1d3d66;color:#fff;">{{ s.icon }}</a>
-        </sc-for>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(40px,7vw,120px);margin-bottom:clamp(36px,4vw,70px);">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <img src="assets/img/kseniya-petrova.webp" alt="Kseniya Petrova" style="width:clamp(240px,13.5vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;">
+          <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(24px,1.5vw,28px);color:#041e3a;margin-top:28px;">Kseniya Petrova</div>
+          <div style="font-size:clamp(13px,.8vw,15px);color:#3d4f66;margin-top:6px;">Founder of Queen of The Baltic</div>
+          <div style="display:flex;gap:6px;margin-top:clamp(24px,2.4vw,36px);">
+            <sc-for list="{{ founderSocials }}" as="s" hint-placeholder-count="4">
+              <a href="{{ s.href }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" style="width:48px;height:48px;border-radius:50%;background:#041e3a;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s;" style-hover="background:#1d3d66;color:#fff;">{{ s.icon }}</a>
+            </sc-for>
+          </div>
+        </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:1.5em;font-size:clamp(15px,.95vw,17px);line-height:1.65;text-wrap:pretty;text-align:{{ textAlign }};">
         <p style="margin:0;">Ksenia Petrova is the founder of the international beauty and cultural project<br><em style="font-family:'TNR','Tinos',serif;font-size:1.15em;color:#041e3a;">Queen of the Baltic International</em>, entrepreneur and initiator of cultural and social initiatives.</p>
@@ -227,6 +261,11 @@ a:hover{color:#3b5998}
         <p style="margin:0;">«For me, beauty is not only about appearance.<br>It is a woman’s energy, her character, her voice and her ability to change the world around her.</p>
         <p style="margin:0;">Queen of the Baltic was created as a space where women can reveal their strength, their story and their influence.»</p>
         <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(22px,1.4vw,26px);color:#041e3a;">— Ksenia Petrova</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;margin-top:clamp(56px,6vw,100px);">
+        <img src="assets/img/nastya-soldarova.webp" alt="Nastya Soldarova" style="width:clamp(240px,13.5vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;">
+        <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(24px,1.5vw,28px);color:#041e3a;margin-top:28px;">Nastya Soldarova</div>
+        <div style="font-size:clamp(13px,.8vw,15px);color:#3d4f66;margin-top:6px;">Co-organizer of Queen of The Baltic</div>
       </div>
     </div>
   </section>
@@ -571,6 +610,52 @@ const LOGOS = [
 ];
 const photo = ([src, w, dy]) => ({ src: IMG + src, style: { width: w + '%', height: 'auto', display: 'block', justifySelf: 'center', transform: `translateY(${dy}%)`, filter: 'grayscale(1)', objectFit: 'cover' } });
 
+// Simple motion: smooth scrolling for in-page links and a soft fade-up as blocks come into view.
+// Content is visible without scripts, and nothing moves for people who ask for reduced motion.
+const QB_REDUCED = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const qbSmoothLinks = () => {
+  const onClick = ev => {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    const url = new URL(a.getAttribute('href'), location.href);
+    if (!url.hash || url.pathname !== location.pathname) return;
+    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!target) return;
+    ev.preventDefault();
+    target.scrollIntoView({ behavior: QB_REDUCED() ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', url.hash);
+  };
+  document.addEventListener('click', onClick);
+  return () => document.removeEventListener('click', onClick);
+};
+const qbReveal = selector => {
+  if (QB_REDUCED() || typeof IntersectionObserver !== 'function') return () => {};
+  const seen = new WeakSet();
+  const io = new IntersectionObserver(entries => {
+    let i = 0;
+    entries.forEach(en => {
+      if (!en.isIntersecting || seen.has(en.target)) return;
+      seen.add(en.target); io.unobserve(en.target);
+      if (en.boundingClientRect.top < 0) return; // already scrolled past: leave it as it is
+      en.target.animate(
+        [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 800, delay: Math.min(i++, 5) * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }
+      );
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  const scan = () => document.querySelectorAll(selector).forEach(el => {
+    if (seen.has(el) || el.dataset.qbWatch) return;
+    // only blocks that start below the first screen, so nothing visible blinks on load
+    if (el.getBoundingClientRect().top < innerHeight * 0.9) { seen.add(el); return; }
+    el.dataset.qbWatch = '1'; io.observe(el);
+  });
+  const t = setTimeout(scan, 300);
+  const mo = new MutationObserver(() => scan());
+  mo.observe(document.body, { childList: true, subtree: true });
+  return () => { clearTimeout(t); mo.disconnect(); io.disconnect(); };
+};
+
 class Component extends DCLogic {
   async sendForm(form, kind) {
     if (this.state.sending) return;
@@ -620,6 +705,7 @@ class Component extends DCLogic {
   }
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, menu: false, modal: null, submitted: false, sending: false, error: '', photos: [], failed: false, sentName: '' };
   componentDidMount() {
+    this.stopMotion = [qbSmoothLinks(), qbReveal('#about h2, #about p, #about a, #winners h2, #winners article, section[data-screen-label="04 Founder"] > div > *, #partners h2, #partners p, #partners img, #contacts h2, #contacts p, #contacts a')];
     this.onResize = () => this.setState({ w: window.innerWidth });
     window.addEventListener('resize', this.onResize);
     this.onScroll = () => { const el = this.chRef && this.chRef.current; if (!el) return; const r = el.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; el.style.setProperty('--sy', Math.max(-1, Math.min(1, p)).toFixed(3)); };
@@ -646,7 +732,7 @@ class Component extends DCLogic {
     if (location.hash === '#apply') this.setState({ modal: 'join' });
     if (location.hash === '#partner') this.setState({ modal: 'partner' });
   }
-  componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); document.removeEventListener('scroll', this.onScroll, true); document.removeEventListener('scroll', this.onHeroScroll, true); window.removeEventListener('resize', this.onHeroScroll); }
+  componentWillUnmount() { (this.stopMotion || []).forEach(f => f()); if (this.raf) cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); document.removeEventListener('scroll', this.onScroll, true); document.removeEventListener('scroll', this.onHeroScroll, true); window.removeEventListener('resize', this.onHeroScroll); }
   componentDidUpdate() {
     // The runtime passes only prevProps here, so remember the previous lock state ourselves.
     const lock = !!(this.state.menu || this.state.modal);
@@ -742,6 +828,12 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menu: false }),
       marquee: this.marquee(),
       ...this.charityVals(isPhone),
+      winners: [
+        { category: 'Category 1 (18–30)', name: 'Juta Bendi', country: 'Estonia', photo: IMG + 'winner-2026-juta-bendi.webp', focus: 'center 25%' },
+        { category: 'Category 2 (30–45)', name: 'Viktoria Khmurova', country: 'Ukraine', photo: IMG + 'winner-2026-viktoria-khmurova.webp', focus: 'center 85%' },
+        { category: 'Category 3 (45+)', name: 'Luiza Romanova', country: 'Latvia', photo: IMG + 'winner-2026-luiza-romanova.webp', focus: 'center 15%' }
+      ].map(w => ({ ...w, hasPhoto: !!w.photo, noPhoto: !w.photo, focus: w.focus || 'center',
+        photoAlt: w.name + ', winner of ' + w.category + ', Queen of the Baltic 2026', photoLabel: 'Photo of ' + w.name + ' coming soon' })),
       founderSocials: [
         { label: 'Email', href: 'mailto:ceoqueenbaltic@gmail.com?subject=Hello. I\'m interested in Queen of The Baltic contest!', icon: ICONS.mail(22) },
         { label: 'Phone', href: 'tel:+37255921134', icon: ICONS.phone(20) },

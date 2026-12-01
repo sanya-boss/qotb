@@ -210,9 +210,56 @@ const SHOOTS = [
   { title: 'Medavita & Children’s Foundation', ig: '@marina_danilove', igHref: 'https://www.instagram.com/marina_danilove/', links: [{ label: 'Medavita', href: 'https://marina-d.wfolio.pro/disk/18-09-2025-medavita-grhrtm' }, { label: 'Children’s Foundation', href: 'https://marina-d.wfolio.pro/disk/19-09-2025-detskiy-fond-xqkhzl' }] }
 ];
 
+// Simple motion: smooth scrolling for in-page links and a soft fade-up as blocks come into view.
+// Content is visible without scripts, and nothing moves for people who ask for reduced motion.
+const QB_REDUCED = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const qbSmoothLinks = () => {
+  const onClick = ev => {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    const url = new URL(a.getAttribute('href'), location.href);
+    if (!url.hash || url.pathname !== location.pathname) return;
+    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!target) return;
+    ev.preventDefault();
+    target.scrollIntoView({ behavior: QB_REDUCED() ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', url.hash);
+  };
+  document.addEventListener('click', onClick);
+  return () => document.removeEventListener('click', onClick);
+};
+const qbReveal = selector => {
+  if (QB_REDUCED() || typeof IntersectionObserver !== 'function') return () => {};
+  const seen = new WeakSet();
+  const io = new IntersectionObserver(entries => {
+    let i = 0;
+    entries.forEach(en => {
+      if (!en.isIntersecting || seen.has(en.target)) return;
+      seen.add(en.target); io.unobserve(en.target);
+      if (en.boundingClientRect.top < 0) return; // already scrolled past: leave it as it is
+      en.target.animate(
+        [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 800, delay: Math.min(i++, 5) * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }
+      );
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  const scan = () => document.querySelectorAll(selector).forEach(el => {
+    if (seen.has(el) || el.dataset.qbWatch) return;
+    // only blocks that start below the first screen, so nothing visible blinks on load
+    if (el.getBoundingClientRect().top < innerHeight * 0.9) { seen.add(el); return; }
+    el.dataset.qbWatch = '1'; io.observe(el);
+  });
+  const t = setTimeout(scan, 300);
+  const mo = new MutationObserver(() => scan());
+  mo.observe(document.body, { childList: true, subtree: true });
+  return () => { clearTimeout(t); mo.disconnect(); io.disconnect(); };
+};
+
 class Component extends DCLogic {
   state = { album: null, viewer: null, photographers: false };
   componentDidMount() {
+    this.stopMotion = [qbSmoothLinks(), qbReveal('section[data-screen-label="02 Albums"] article, #contacts h2, #contacts p, #contacts a')];
     this.onKey = ev => {
       if (ev.key === 'Escape') this.state.viewer != null ? this.setState({ viewer: null }) : this.setState({ album: null, photographers: false });
       if (this.state.viewer != null && ev.key === 'ArrowRight') this.step(1);
@@ -220,7 +267,7 @@ class Component extends DCLogic {
     };
     window.addEventListener('keydown', this.onKey);
   }
-  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
+  componentWillUnmount() { (this.stopMotion || []).forEach(f => f()); window.removeEventListener('keydown', this.onKey); }
   componentDidUpdate() {
     // The runtime passes only prevProps here, so remember the previous lock state ourselves.
     const lock = !!(this.state.album || this.state.photographers);
