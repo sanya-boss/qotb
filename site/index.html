@@ -195,7 +195,7 @@ a:hover{color:#3b5998}
   
   </sc-if>
 
-  <section data-screen-label="03 Charity" ref="{{ chRef }}" onMouseMove="{{ chMove }}" onMouseLeave="{{ chLeave }}" style="container-type:inline-size;position:relative;background:#e6e6e6;overflow:hidden;">
+  <section data-screen-label="03 Charity" ref="{{ chRef }}" onMouseMove="{{ chMove }}" onMouseLeave="{{ chLeave }}" style="container-type:inline-size;position:relative;z-index:2;background:#e6e6e6;overflow-x:clip;overflow-y:visible;">
     <div style="{{ chBoard }}">
       <sc-for list="{{ chPhotos }}" as="ph" hint-placeholder-count="10">
         <img src="{{ ph.src }}" alt="" loading="lazy" style="{{ ph.style }}">
@@ -548,8 +548,8 @@ const CH = [
   ['tild3964-3839-4464-b130-393131643733__img_4533_2.webp', [1315, 524, 276], [-106, 215, 96]],
   ['tild6565-6135-4462-b666-383535333439__img_7115.webp', [-16, 116, 219], [230, 69, 64]],
   ['tild6565-6135-4462-b666-383535333439__img_7115.webp', [1277, 12, 200], [240, 431, 84]],
-  ['tild3563-6335-4165-b138-663731343462___2026-03-09_19461055.webp', [1000, 420, 200], [-40, 717, 110]],
-  ['tild3136-6431-4761-a661-633261336136__img_9652.webp', [603, 841, 200], [0, 430, 80]],
+  ['tild3563-6335-4165-b138-663731343462___2026-03-09_19461055.webp', [1000, 560, 200], null],
+  ['tild3136-6431-4761-a661-633261336136__img_9652.webp', null, [0, 430, 80]],
   ['tild6539-6531-4565-b063-663330393830__img_7122.webp', [-300, 47, 200], [127, 12, 67]]
 ];
 const PHONE = [
@@ -781,7 +781,7 @@ class Component extends DCLogic {
     return {
       chRef: this.chRef || (this.chRef = React.createRef()),
       chBoard: { position: 'relative', '--u': isPhone ? 'min(max(1px, calc(100cqw / 400)), 1.5px)' : 'min(1px, calc(100cqw / 1240))', width: u(W), height: u(H), margin: '0 auto' },
-      chPhotos: CH.map(([src, d, m]) => { const [x, y, w] = isPhone ? m : d; return { src: IMG + src, style: box(x, y, w, { height: 'auto', display: 'block', filter: 'grayscale(1)', transform: par(20), transition: 'transform .4s ease-out', zIndex: 1 }) }; }),
+      chPhotos: CH.filter(([, d, m]) => isPhone ? m : d).map(([src, d, m]) => { const [x, y, w] = isPhone ? m : d; return { src: IMG + src, style: box(x, y, w, { height: 'auto', display: 'block', filter: 'grayscale(1)', transform: par(20), transition: 'transform .4s ease-out', zIndex: 1 }) }; }),
       chT: t,
       chMove: ev => { const r = ev.currentTarget.getBoundingClientRect(); ev.currentTarget.style.setProperty('--mx', ((ev.clientX - r.left) / r.width - .5) * 2); ev.currentTarget.style.setProperty('--my', ((ev.clientY - r.top) / r.height - .5) * 2); },
       chLeave: ev => { ev.currentTarget.style.setProperty('--mx', 0); ev.currentTarget.style.setProperty('--my', 0); }
