@@ -820,7 +820,7 @@ class Component extends DCLogic {
       marquee: this.marquee(),
       ...this.charityVals(isPhone),
       winners: [
-        { category: 'Category 1 (18–30)', name: 'Juta Bendi', country: 'Estonia' },
+        { category: 'Category 1 (18–30)', name: 'Juta Bendi', country: 'Estonia', photo: IMG + 'winner-2026-juta-bendi.webp', focus: 'center 25%' },
         { category: 'Category 2 (30–45)', name: 'Viktoria Khmurova', country: 'Ukraine', photo: IMG + 'winner-2026-viktoria-khmurova.webp', focus: 'center 85%' },
         { category: 'Category 3 (45+)', name: 'Luiza Romanova', country: 'Latvia', photo: IMG + 'winner-2026-luiza-romanova.webp', focus: 'center 15%' }
       ].map(w => ({ ...w, hasPhoto: !!w.photo, noPhoto: !w.photo, focus: w.focus || 'center',
