@@ -204,10 +204,14 @@ a:hover{color:#3b5998}
       <div style="width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(28px,2.6vw,44px);">
         <sc-for list="{{ winners }}" as="w" hint-placeholder-count="3">
           <article style="flex:1 1 300px;max-width:380px;display:flex;flex-direction:column;gap:18px;min-width:0;">
-            <div role="img" aria-label="{{ w.photoLabel }}" style="position:relative;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px solid rgba(4,30,58,.18);background:#dde1e6;color:#3d4f66;">
-              <img src="assets/img/tild6337-6632-4465-a466-363635613335__crown_blue.svg" alt="" style="width:56px;height:auto;display:block;opacity:.35;">
-              <span style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:17px;">Photo coming soon</span>
-              <span style="position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;height:34px;padding:0 16px;border:1px solid #041e3a;border-radius:40px;background:#e6e6e6;font-family:'TNR','Tinos',serif;font-style:italic;font-size:16px;color:#041e3a;">1st place</span>
+            <div style="position:relative;overflow:hidden;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px solid rgba(4,30,58,.18);background:#dde1e6;color:#3d4f66;">
+              <sc-if value="{{ w.hasPhoto }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ w.photo }}" alt="{{ w.photoAlt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ w.focus }};display:block;">
+              </sc-if>
+              <sc-if value="{{ w.noPhoto }}" hint-placeholder-val="{{ true }}">
+                <span role="img" aria-label="{{ w.photoLabel }}" style="display:flex;flex-direction:column;align-items:center;gap:14px;"><img src="assets/img/tild6337-6632-4465-a466-363635613335__crown_blue.svg" alt="" style="width:56px;height:auto;display:block;opacity:.35;">              <span style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:17px;">Photo coming soon</span></span>
+              </sc-if>
+              <span style="position:absolute;z-index:1;top:16px;left:16px;display:inline-flex;align-items:center;height:34px;padding:0 16px;border:1px solid #041e3a;border-radius:40px;background:#e6e6e6;font-family:'TNR','Tinos',serif;font-style:italic;font-size:16px;color:#041e3a;">1st place</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;text-align:left;">
               <span style="font-size:clamp(13px,.85vw,15px);color:#3d4f66;">{{ w.category }}</span>
@@ -817,9 +821,10 @@ class Component extends DCLogic {
       ...this.charityVals(isPhone),
       winners: [
         { category: 'Category 1 (18–30)', name: 'Juta Bendi', country: 'Estonia' },
-        { category: 'Category 2 (30–45)', name: 'Viktoria Khmurova', country: 'Ukraine' },
-        { category: 'Category 3 (45+)', name: 'Luiza Romanova', country: 'Latvia' }
-      ].map(w => ({ ...w, photoLabel: 'Photo of ' + w.name + ' coming soon' })),
+        { category: 'Category 2 (30–45)', name: 'Viktoria Khmurova', country: 'Ukraine', photo: IMG + 'winner-2026-viktoria-khmurova.webp', focus: 'center 85%' },
+        { category: 'Category 3 (45+)', name: 'Luiza Romanova', country: 'Latvia', photo: IMG + 'winner-2026-luiza-romanova.webp', focus: 'center 15%' }
+      ].map(w => ({ ...w, hasPhoto: !!w.photo, noPhoto: !w.photo, focus: w.focus || 'center',
+        photoAlt: w.name + ', winner of ' + w.category + ', Queen of the Baltic 2026', photoLabel: 'Photo of ' + w.name + ' coming soon' })),
       founderSocials: [
         { label: 'Email', href: 'mailto:ceoqueenbaltic@gmail.com?subject=Hello. I\'m interested in Queen of The Baltic contest!', icon: ICONS.mail(22) },
         { label: 'Phone', href: 'tel:+37255921134', icon: ICONS.phone(20) },
