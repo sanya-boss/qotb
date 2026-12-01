@@ -40,7 +40,8 @@
 @font-face{font-family:'CaneNero';src:url('assets/fonts/CaneNero.woff') format('woff');font-display:swap}
 @font-face{font-family:'TNR';src:local('Times New Roman'),local('TimesNewRomanPSMT');font-style:normal;font-display:swap}
 @font-face{font-family:'TNR';src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT');font-style:italic;font-display:swap}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{scroll-behavior:smooth}html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html,body{scroll-behavior:auto}}
 html,body{margin:0;padding:0;background:#e6e6e6;overflow-x:hidden}
 *{box-sizing:border-box}
 a{color:#041e3a}
@@ -597,6 +598,52 @@ const LOGOS = [
 ];
 const photo = ([src, w, dy]) => ({ src: IMG + src, style: { width: w + '%', height: 'auto', display: 'block', justifySelf: 'center', transform: `translateY(${dy}%)`, filter: 'grayscale(1)', objectFit: 'cover' } });
 
+// Simple motion: smooth scrolling for in-page links and a soft fade-up as blocks come into view.
+// Content is visible without scripts, and nothing moves for people who ask for reduced motion.
+const QB_REDUCED = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const qbSmoothLinks = () => {
+  const onClick = ev => {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    const url = new URL(a.getAttribute('href'), location.href);
+    if (!url.hash || url.pathname !== location.pathname) return;
+    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!target) return;
+    ev.preventDefault();
+    target.scrollIntoView({ behavior: QB_REDUCED() ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', url.hash);
+  };
+  document.addEventListener('click', onClick);
+  return () => document.removeEventListener('click', onClick);
+};
+const qbReveal = selector => {
+  if (QB_REDUCED() || typeof IntersectionObserver !== 'function') return () => {};
+  const seen = new WeakSet();
+  const io = new IntersectionObserver(entries => {
+    let i = 0;
+    entries.forEach(en => {
+      if (!en.isIntersecting || seen.has(en.target)) return;
+      seen.add(en.target); io.unobserve(en.target);
+      if (en.boundingClientRect.top < 0) return; // already scrolled past: leave it as it is
+      en.target.animate(
+        [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 800, delay: Math.min(i++, 5) * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }
+      );
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  const scan = () => document.querySelectorAll(selector).forEach(el => {
+    if (seen.has(el) || el.dataset.qbWatch) return;
+    // only blocks that start below the first screen, so nothing visible blinks on load
+    if (el.getBoundingClientRect().top < innerHeight * 0.9) { seen.add(el); return; }
+    el.dataset.qbWatch = '1'; io.observe(el);
+  });
+  const t = setTimeout(scan, 300);
+  const mo = new MutationObserver(() => scan());
+  mo.observe(document.body, { childList: true, subtree: true });
+  return () => { clearTimeout(t); mo.disconnect(); io.disconnect(); };
+};
+
 class Component extends DCLogic {
   async sendForm(form, kind) {
     if (this.state.sending) return;
@@ -646,6 +693,7 @@ class Component extends DCLogic {
   }
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, menu: false, modal: null, submitted: false, sending: false, error: '', photos: [], failed: false, sentName: '' };
   componentDidMount() {
+    this.stopMotion = [qbSmoothLinks(), qbReveal('#about h2, #about p, #about a, #winners h2, #winners article, section[data-screen-label="04 Founder"] > div > *, #partners h2, #partners p, #partners img, #contacts h2, #contacts p, #contacts a')];
     this.onResize = () => this.setState({ w: window.innerWidth });
     window.addEventListener('resize', this.onResize);
     this.onScroll = () => { const el = this.chRef && this.chRef.current; if (!el) return; const r = el.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; el.style.setProperty('--sy', Math.max(-1, Math.min(1, p)).toFixed(3)); };
@@ -672,7 +720,7 @@ class Component extends DCLogic {
     if (location.hash === '#apply') this.setState({ modal: 'join' });
     if (location.hash === '#partner') this.setState({ modal: 'partner' });
   }
-  componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); document.removeEventListener('scroll', this.onScroll, true); document.removeEventListener('scroll', this.onHeroScroll, true); window.removeEventListener('resize', this.onHeroScroll); }
+  componentWillUnmount() { (this.stopMotion || []).forEach(f => f()); if (this.raf) cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); document.removeEventListener('scroll', this.onScroll, true); document.removeEventListener('scroll', this.onHeroScroll, true); window.removeEventListener('resize', this.onHeroScroll); }
   componentDidUpdate() {
     // The runtime passes only prevProps here, so remember the previous lock state ourselves.
     const lock = !!(this.state.menu || this.state.modal);
