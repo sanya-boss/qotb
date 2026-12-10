@@ -630,30 +630,41 @@ const qbSmoothLinks = () => {
   return () => document.removeEventListener('click', onClick);
 };
 const qbReveal = selector => {
-  if (QB_REDUCED() || typeof IntersectionObserver !== 'function') return () => {};
-  const seen = new WeakSet();
+  if (QB_REDUCED() || typeof IntersectionObserver !== 'function' || !Element.prototype.animate) return () => {};
+  const KEYS = [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }];
+  const anims = new Map(); // element -> paused animation that keeps it hidden until it is reached
+  const done = new WeakSet();
+  const show = (el, delay) => {
+    const a = anims.get(el); if (!a) return;
+    anims.delete(el); io.unobserve(el);
+    if (delay == null) { a.cancel(); return; } // scrolled past: just show it, no motion
+    a.effect.updateTiming({ delay });
+    a.onfinish = () => a.cancel(); // end state equals the element's own style
+    a.play();
+  };
   const io = new IntersectionObserver(entries => {
     let i = 0;
     entries.forEach(en => {
-      if (!en.isIntersecting || seen.has(en.target)) return;
-      seen.add(en.target); io.unobserve(en.target);
-      if (en.boundingClientRect.top < 0) return; // already scrolled past: leave it as it is
-      en.target.animate(
-        [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 800, delay: Math.min(i++, 5) * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }
-      );
+      if (!anims.has(en.target)) return;
+      if (en.isIntersecting) show(en.target, Math.min(i++, 5) * 90);
+      else if (en.boundingClientRect.bottom < 0) show(en.target, null);
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
   const scan = () => document.querySelectorAll(selector).forEach(el => {
-    if (seen.has(el) || el.dataset.qbWatch) return;
-    // only blocks that start below the first screen, so nothing visible blinks on load
-    if (el.getBoundingClientRect().top < innerHeight * 0.9) { seen.add(el); return; }
-    el.dataset.qbWatch = '1'; io.observe(el);
+    if (done.has(el)) return;
+    done.add(el);
+    // only blocks that are still below the screen: nothing the visitor already sees ever blinks
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    const a = el.animate(KEYS, { duration: 800, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+    a.pause(); a.currentTime = 0;
+    anims.set(el, a); io.observe(el);
   });
+  scan();
   const t = setTimeout(scan, 300);
-  const mo = new MutationObserver(() => scan());
+  let queued = false;
+  const mo = new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; scan(); }); } });
   mo.observe(document.body, { childList: true, subtree: true });
-  return () => { clearTimeout(t); mo.disconnect(); io.disconnect(); };
+  return () => { clearTimeout(t); mo.disconnect(); io.disconnect(); anims.forEach(a => a.cancel()); anims.clear(); };
 };
 
 class Component extends DCLogic {
