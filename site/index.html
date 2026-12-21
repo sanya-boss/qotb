@@ -240,8 +240,8 @@ a:hover{color:#3b5998}
     <div style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;">
       <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(40px,7vw,120px);margin-bottom:clamp(36px,4vw,70px);">
         <div style="display:flex;flex-direction:column;align-items:center;">
-          <img src="assets/img/kseniya-petrova.webp" alt="Kseniya Petrova" style="width:clamp(240px,13.5vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;">
-          <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(24px,1.5vw,28px);color:#041e3a;margin-top:28px;">Kseniya Petrova</div>
+          <img src="assets/img/kseniya-petrova.webp" alt="Ksenia Petrova" style="width:clamp(240px,13.5vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;">
+          <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(24px,1.5vw,28px);color:#041e3a;margin-top:28px;">Ksenia Petrova</div>
           <div style="font-size:clamp(13px,.8vw,15px);color:#3d4f66;margin-top:6px;">Founder of Queen of The Baltic</div>
           <div style="display:flex;gap:6px;margin-top:clamp(24px,2.4vw,36px);">
             <sc-for list="{{ founderSocials }}" as="s" hint-placeholder-count="4">
@@ -262,10 +262,25 @@ a:hover{color:#3b5998}
         <p style="margin:0;">Queen of the Baltic was created as a space where women can reveal their strength, their story and their influence.»</p>
         <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(22px,1.4vw,26px);color:#041e3a;">— Ksenia Petrova</div>
       </div>
-      <div style="display:flex;flex-direction:column;align-items:center;margin-top:clamp(56px,6vw,100px);">
-        <img src="assets/img/nastya-soldarova.webp" alt="Nastya Soldarova" style="width:clamp(240px,13.5vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;">
-        <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(24px,1.5vw,28px);color:#041e3a;margin-top:28px;">Nastya Soldarova</div>
+      <div style="display:flex;flex-direction:column;align-items:center;margin-top:clamp(56px,6vw,100px);margin-bottom:clamp(36px,4vw,70px);">
+        <img src="assets/img/nastya-soldarova.webp" alt="Anastasia Soldarova" style="width:clamp(240px,13.5vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;">
+        <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(24px,1.5vw,28px);color:#041e3a;margin-top:28px;">Anastasia Soldarova</div>
         <div style="font-size:clamp(13px,.8vw,15px);color:#3d4f66;margin-top:6px;">Co-organizer of Queen of The Baltic</div>
+        <div style="display:flex;gap:6px;margin-top:clamp(24px,2.4vw,36px);">
+          <sc-for list="{{ cofounderSocials }}" as="s" hint-placeholder-count="2">
+            <a href="{{ s.href }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" style="width:48px;height:48px;border-radius:50%;background:#041e3a;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s;" style-hover="background:#1d3d66;color:#fff;">{{ s.icon }}</a>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5em;font-size:clamp(15px,.95vw,17px);line-height:1.65;text-wrap:pretty;text-align:{{ textAlign }};">
+        <p style="margin:0;">Anastasia Soldarova is co-organizer of the international beauty and cultural project<br><em style="font-family:'TNR','Tinos',serif;font-size:1.15em;color:#041e3a;">Queen of the Baltic International</em>, entrepreneur, event organiser and founder of a young entrepreneurs’ club, also saleswoman.</p>
+        <p style="margin:0;">We create a space where women transform. By the end of the competition, each woman has found the courage to embrace the changes she had long put off, and become a new version of herself.</p>
+      </div>
+      <div style="align-self:stretch;text-align:left;margin-top:clamp(36px,3vw,56px);display:flex;flex-direction:column;gap:1.4em;font-size:clamp(14px,.95vw,17px);line-height:1.55;">
+        <div style="width:48px;height:1px;background:#041e3a;"></div>
+        <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(22px,1.4vw,26px);color:#041e3a;">Believe</div>
+        <p style="margin:0;">«I believe beauty begins with inner strength.<br>My mission is to help women recognise their worth, grow in confidence and discover the strength and beauty they carry within.»</p>
+        <div style="font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(22px,1.4vw,26px);color:#041e3a;">— Anastasia Soldarova</div>
       </div>
     </div>
   </section>
@@ -310,8 +325,7 @@ a:hover{color:#3b5998}
     <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;">
       <h2 style="margin:0;max-width:360px;padding-top:10px;border-top:1px solid #041e3a;font-family:'CaneNero',serif;font-weight:400;font-size:clamp(36px,2.6vw,50px);line-height:1;text-transform:uppercase;color:#041e3a;">Contacts</h2>
       <div style="margin-top:clamp(40px,4vw,64px);display:flex;flex-direction:column;gap:2px;font-size:clamp(18px,1.2vw,22px);">
-        <a href="tel:+37255921134" style="color:#041e3a;text-decoration:none;" style-hover="color:#3b5998;">+372 5592 1134</a>
-        <a href="mailto:contest@qotb.eu" style="color:#041e3a;text-decoration:none;" style-hover="color:#3b5998;">contest@qotb.eu</a>
+        <a href="mailto:contestqueenbaltic@gmail.com" style="color:#041e3a;text-decoration:none;" style-hover="color:#3b5998;">contestqueenbaltic@gmail.com</a>
       </div>
       <div style="display:flex;gap:6px;margin-top:clamp(28px,3vw,48px);">
         <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
@@ -407,7 +421,7 @@ a:hover{color:#3b5998}
               <span style="display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;border:2px solid #a3122a;color:#a3122a;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 6.5v7"/><path d="M12 17.5v.01"/></svg></span>
               <p style="margin:0;font-family:'TNR','Tinos',serif;font-style:italic;font-size:clamp(24px,3vw,30px);line-height:1.2;">Your application was not sent</p>
               <p style="margin:0;max-width:420px;font-size:15px;line-height:1.6;color:#1a1a1a;">Something went wrong on the way. Please check your internet connection and try again — everything you entered is still there.</p>
-              <p style="margin:0;max-width:420px;font-size:14px;line-height:1.6;color:#3d4f66;">If it keeps happening, write to us at <a href="mailto:contest@qotb.eu?subject=Application%20to%20Queen%20of%20the%20Baltic" style="color:#041e3a;font-weight:500;text-decoration:none;" style-hover="color:#3b5998;">contest@qotb.eu</a> and we will help.</p>
+              <p style="margin:0;max-width:420px;font-size:14px;line-height:1.6;color:#3d4f66;">If it keeps happening, write to us at <a href="mailto:contestqueenbaltic@gmail.com?subject=Application%20to%20Queen%20of%20the%20Baltic" style="color:#041e3a;font-weight:500;text-decoration:none;" style-hover="color:#3b5998;">contestqueenbaltic@gmail.com</a> and we will help.</p>
               <span style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px;">
                 <button type="button" onClick="{{ tryAgain }}" style="display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 34px;border-radius:40px;font-family:'TNR','Tinos',serif;font-style:italic;font-size:19px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s;border:0;background:#041e3a;color:#fff;" style-hover="background:#1d3d66;">Try again</button>
                 <button type="button" onClick="{{ closeModal }}" style="display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 34px;border-radius:40px;font-family:'TNR','Tinos',serif;font-style:italic;font-size:19px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s;border:1px solid #041e3a;background:transparent;color:#041e3a;" style-hover="background:#041e3a;color:#fff;">Close</button>
@@ -685,7 +699,7 @@ class Component extends DCLogic {
       return;
     }
     if (kind === 'apply' && !files.length) { this.setState({ error: 'Please add at least one photo.' }); return; }
-    if (!APPLY_ENDPOINT) { this.setState({ error: 'The form is not connected yet. Please write to contest@qotb.eu.' }); return; }
+    if (!APPLY_ENDPOINT) { this.setState({ error: 'The form is not connected yet. Please write to contestqueenbaltic@gmail.com.' }); return; }
     let captcha = '';
     if (RECAPTCHA_SITE_KEY) {
       captcha = window.grecaptcha && this.captchaId != null ? window.grecaptcha.getResponse(this.captchaId) : '';
@@ -783,7 +797,7 @@ class Component extends DCLogic {
     loadRecaptcha().then(g => {
       if (this.captchaEl !== el || !el.isConnected) return;
       this.captchaId = g.render(el, { sitekey: RECAPTCHA_SITE_KEY, theme: 'light' });
-    }).catch(() => this.setState({ error: 'The anti-spam check could not load. Please reload the page or write to contest@qotb.eu.' }));
+    }).catch(() => this.setState({ error: 'The anti-spam check could not load. Please reload the page or write to contestqueenbaltic@gmail.com.' }));
   }
   charityVals(isPhone) {
     const W = isPhone ? 320 : 1200, H = isPhone ? 570 : 690;
@@ -846,15 +860,17 @@ class Component extends DCLogic {
       ].map(w => ({ ...w, hasPhoto: !!w.photo, noPhoto: !w.photo, focus: w.focus || 'center',
         photoAlt: w.name + ', winner of ' + w.category + ', Queen of the Baltic 2026', photoLabel: 'Photo of ' + w.name + ' coming soon' })),
       founderSocials: [
-        { label: 'Email', href: 'mailto:ceoqueenbaltic@gmail.com?subject=Hello. I\'m interested in Queen of The Baltic contest!', icon: ICONS.mail(22) },
-        { label: 'Phone', href: 'tel:+37255921134', icon: ICONS.phone(20) },
+        { label: 'Email', href: 'mailto:kseniia-petrova91@yandex.ru?subject=Hello. I\'m interested in Queen of The Baltic contest!', icon: ICONS.mail(22) },
         { label: 'Instagram', href: 'https://www.instagram.com/ksenja_petrova', icon: ICONS.ig(22) },
         { label: 'Spotify', href: 'https://open.spotify.com/episode/73S2u5nzkFbyTtWi8yELLX', icon: ICONS.spotify(24) }
       ],
+      cofounderSocials: [
+        { label: 'Email', href: 'mailto:soldarova.iva@gmail.com?subject=Hello. I\'m interested in Queen of The Baltic contest!', icon: ICONS.mail(22) },
+        { label: 'Instagram', href: 'https://www.instagram.com/soldarovaa/', icon: ICONS.ig(22) }
+      ],
       socials: [
         { label: 'Instagram', href: 'https://www.instagram.com/queenbaltic/', icon: ICONS.ig(16) },
-        { label: 'Facebook', href: 'https://www.facebook.com/', icon: ICONS.fb(16) },
-        { label: 'LinkedIn', href: 'https://www.linkedin.com/company/queen-of-the-baltic/', icon: ICONS.li(15) }
+        { label: 'Facebook', href: 'https://www.facebook.com/share/1FtNEmyJyX/', icon: ICONS.fb(16) }
       ],
       mainPartners: MAIN.map(p => ({ ...p, logo: IMG + p.logo, wrapStyle: { display: 'flex', flexDirection: 'column', alignItems: isPhone ? 'flex-start' : 'center', textAlign: isPhone ? 'left' : 'center', gap: 10, gridColumn: p.full ? '1 / -1' : 'auto' } })),
       logos: LOGOS.map(([name, src, href]) => ({ name, src: IMG + src, href: href || '#partners', target: href ? '_blank' : '_self' })),
