@@ -33,7 +33,7 @@ Responsive-переделка сайта qotb.eu (ранее Tilda) — три �
 4. **Charity** — абсолютная раскладка на артборде (desktop 1200×690, mobile 320×570), масштаб через `--u` и `container-type:inline-size`. 10 ч/б фото вокруг центрального текста (корона, «In the name of Charity.», H2 «True beauty lives at the heart of our contest», logotype_blue). Координаты — массив `CH` в JS ([src, [x,y,w] desktop, [x,y,w] mobile]). Параллакс: фото смещаются по мыши ×20px, текст ×5px, плюс по скроллу (`--sy`).
 5. **Founder** — круглое фото `kseniya-petrova.webp` (кроп по лицу), имя, роль, 4 соц-кнопки (mail, tel, Instagram, Spotify), 3 абзаца, «Founder’s Manifesto».
 6. **Partners** (`#partners`) — H2 + текст; 4 главных партнёра (Decus, Hearts, Elitcar, Medavita; Decus и Medavita на всю ширину); сетка 20 логотипов с границами (`auto-fill, minmax(max(22%,min(200px,45%)),1fr)`). Кнопка «Become a Partner» **временно скрыта** (закомментирована).
-7. **Contacts** (`#contacts`) — +372 5592 1134, contest@qotb.eu, соцсети (IG, FB, LinkedIn).
+7. **Contacts** (`#contacts`) — contestqueenbaltic@gmail.com, соцсети (IG, FB, LinkedIn).
 8. **Footer** — navy, logo `qobi_alt_white.svg`, nav. «Become a Partner» **временно скрыта**.
 - **Модалки:** «Join» (инфо для участниц → кнопка «Submit a form!»), анкета участницы (Name, Email, Phone, country, Instagram, About, фото), форма партнёра (контакты, Company, тип интереса radio, текст). Hash `#apply` / `#partner` открывает соответствующую модалку. Мобильное меню — полноэкранный оверлей.
 - ⚠ **Формы не отправляются** — показывают «Thank you». Нужно подключить бэкенд/сервис (Formspree, собственный API и т.п.).
